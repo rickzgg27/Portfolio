@@ -1,0 +1,699 @@
+/* styles.css */
+
+/* ==============================================
+   1. VARIÁVEIS E RESET
+   ============================================== */
+:root {
+  /* Paleta Terrosa/Mapa (Da imagem enviada) */
+  --bg-dark: #1A3337;
+  --accent: #4A693A;
+  --accent-secondary: #A8A367;
+  --section-bg: #F5F2EC;
+  --text-primary: #1e1e1e;
+  --muted: #889988;
+
+  /* === MUDANÇA: Novas fontes de estilo RPG === */
+  --serif: 'IM Fell English SC', serif;
+  --sans: 'IM Fell English', serif;
+  /* Usaremos 'IM Fell English' para o corpo */
+  /* =========================================== */
+
+  --radius: 12px;
+  --container-width: 1100px;
+}
+
+/* Reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/* ==============================================
+   2. BODY (FUNDO DO MAPA E SCROLL SNAPPING RESTAURADO)
+   ============================================== */
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  background-image: url("assets/img/909043f27d11bca888d0433da7a01943.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center center;
+  font-family: var(--sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+
+  cursor: url("https://cur.cursors-4u.net/user/use-1/use151.cur"), auto;
+
+  /* Scroll Snapping RESTAURADO */
+  padding-top: 0;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  overflow-x: hidden !important; 
+  width: 100%;
+}
+
+/* === MUDANÇA: REMOÇÃO DO SUBLINHADO DE LINKS === */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+
+/* === MUDANÇA: REMOÇÃO DA SOMBRA DE TEXTO EM TÍTULOS === */
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--accent);
+  text-shadow: none;
+  /* REMOVIDO */
+  margin-bottom: 0.5em;
+}
+
+/* Títulos temáticos */
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--accent);
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ==============================================
+   2.1. ESTILOS PARA ÍCONES E DROP CAP (RPG)
+   ============================================== */
+
+/* Ícones nos links de navegação */
+nav a i {
+  margin-right: 10px;
+  color: var(--accent);
+  /* Cor de destaque para o ícone */
+}
+
+/* Estilo para ícones dentro do H1 (Nome do Aventureiro) */
+h1 i {
+  margin-right: 10px;
+  /* Mais espaço para ser o ícone principal */
+  color: var(--accent);
+  font-size: 2em;
+  /* Ícone um pouco menor que o texto H1, mas visível */
+}
+
+/* Estilo para ícones dentro do parágrafo de Tagline */
+.tagline i {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+/* Estilo para ícones dentro de listas, como as mini-skills */
+.mini-skills li {
+  list-style: none;
+  /* Remove o marcador padrão */
+  margin-left: 0 !important;
+  /* Garante que não há recuo extra */
+}
+
+.mini-skills li i {
+  margin-right: 8px;
+  /* Espaço entre o ícone e o texto */
+  color: var(--accent);
+  /* Cor de destaque (verde/terroso) */
+}
+
+/* Ícones nos Títulos (h2) */
+h2 i {
+  margin-right: 12px;
+  color: var(--accent);
+  /* Cor de destaque */
+}
+
+/* Ícones nos links de contato (e-mail, whatsapp, redes sociais) */
+.contact-card i {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+/* Efeito RPG: DROP CAP (Letra Capital Grande) */
+.drop-cap:first-letter {
+  float: left;
+  font-size: 5.5rem;
+  /* Letra gigante */
+  font-family: var(--serif);
+  color: var(--accent);
+  line-height: 1;
+  padding-top: 4px;
+  padding-right: 8px;
+  padding-left: 3px;
+  margin-top: -12px;
+  /* Ajuste para centralizar a base da letra */
+}
+
+/* ==============================================
+   3. HEADER E NAVEGAÇÃO
+   ============================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* CORREÇÃO: Fundo não transparente e sem filtro */
+  background: var(--section-bg);
+  /* Usa o fundo do pergaminho para ser sólido */
+  backdrop-filter: none;
+
+  border-bottom: 2px solid var(--accent-secondary);
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  height: 60px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.crest {
+  font-size: 1.5rem;
+}
+
+.brand-title {
+  font-family: var(--serif);
+  color: var(--accent);
+  font-size: 1.3rem;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 10px;
+}
+
+nav a {
+  color: var(--text-primary);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  background: rgba(74, 105, 58, 0.2);
+  color: var(--accent);
+}
+
+.nav-toggle {
+    display: none; /* Escondido por padrão (desktop) */
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 1.6rem;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* Transição para o efeito slide-out */
+nav#mainNav {
+    transition: transform 0.4s ease-out; 
+}
+
+/* Classe que o JS aplica para abrir o menu */
+nav#mainNav.open {
+    transform: translateX(0) !important;
+}
+
+
+
+
+/* ==============================================
+   4. SEÇÕES E O PERGAMINHO (section / .section-content)
+   ============================================== */
+.section {
+  max-width: 100%;
+  min-height: 100vh;
+  /* Centralização da seção */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* CORREÇÃO: O padding-top 72px aqui é essencial para o scroll-snap funcionar,
+     pois empurra o conteúdo da seção para baixo do header. */
+  padding-top: 80px;
+  padding-bottom: 80px;
+  margin-bottom: 0;
+  
+  /* Remove margem extra */
+
+  position: relative;
+  overflow: hidden;
+  overflow-x: hidden;
+}
+
+
+/* Ornamentos/Borda no Mapa (Fundo) */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 3vh;
+  left: 3vw;
+  right: 3vw;
+  bottom: 3vh;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  z-index: 1;
+}
+
+/* O Pergaminho Centralizado */
+.section-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 24px;
+  background: var(--section-bg);
+  border: 3px double var(--accent-secondary);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  position: relative;
+  z-index: 10;
+}
+
+
+/* ==============================================
+   5. COMPONENTES: BOTÕES, CARDS, BARRAS
+   ============================================== */
+
+/* Estilos de lista de contato (melhorando o espaçamento) */
+.contact-list {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-list li {
+  margin-bottom: 10px;
+}
+
+/* Estilos para o formulário no estilo RPG */
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 10px;
+  color: var(--text-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  /* Estilo de input que parece um bloco de anotações */
+  border: 2px solid var(--accent-secondary);
+  background-color: rgba(255, 255, 255, 0.9);
+  font-family: var(--sans);
+  color: var(--text-primary);
+}
+
+/* Estilo do botão de envio */
+.contact-form .submit-btn {
+  /* Herda o estilo .btn, mas podemos customizar */
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.contact-form .submit-btn i {
+  margin-right: 8px;
+}
+
+/* Estilos de links temáticos para Missões */
+.project-links {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  /* Permite quebrar em linhas no mobile */
+  gap: 10px;
+}
+
+.link-portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid transparent;
+  /* Base para o hover */
+}
+
+/* Estilo para o link do Repositório (Grimório/Código) */
+.link-portal.code {
+  background: #333;
+  color: #f5f2ec;
+  border-color: #555;
+}
+
+.link-portal.code:hover {
+  background: #444;
+  transform: translateY(-1px);
+}
+
+/* Estilo para o link da Demo (Mapa/Missão) */
+.link-portal.demo {
+  background: var(--accent);
+  /* Cor de destaque (Verde/Terroso) */
+  color: var(--text-primary);
+  /* Texto escuro no fundo claro */
+  border-color: var(--accent-secondary);
+}
+
+.link-portal.demo:hover {
+  background: #5d8048;
+  /* Tom um pouco mais escuro no hover */
+  transform: translateY(-1px);
+}
+
+/* Ajuste nos tags para dar espaço aos novos links */
+.project-tags {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+  /* Reduz o espaço para o bloco de links */
+}
+
+/* Botões (Estilo Dourado Velho) */
+.btn {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--accent-secondary), #94905d);
+  border: 2px solid #5a573f;
+  color: var(--text-primary);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: transform .2s;
+  margin-right: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Home Grid e Avatar */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  align-items: center;
+}
+
+.tagline {
+  color: var(--text-primary);
+  margin: 12px 0;
+}
+
+.mini-skills li {
+  color: var(--text-primary);
+  margin-left: 16px;
+}
+
+.avatar-card {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid var(--accent);
+}
+
+.avatar-card img {
+  width: 100%;
+  border-radius: 10px;
+  border: 3px solid var(--accent-secondary);
+  object-fit: cover;
+}
+
+
+
+/* Barras de Status (Estilo HP/MP Verde) */
+.stat-card {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 10px;
+  border-radius: 5px;
+  border: 2px solid var(--accent);
+  margin-bottom: 10px;
+  /* NOVO: Display flex para alinhar barras lado a lado se necessário */
+  display: block;
+}
+
+/* Novo: Detalhes do Status (Nome e Nível) */
+.stat-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-family: var(--serif);
+}
+
+.stat-name {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.stat-name i {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.stat-level {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.bar {
+  height: 28px;
+  /* Aumenta a altura para visibilidade RPG */
+  background: #c5c3b2;
+  border-radius: 4px;
+  /* Formato de barra de HP mais comum */
+  overflow: hidden;
+  margin-bottom: 8px;
+  /* Estilo de contorno de barra de HP de RPG */
+  border: 2px solid var(--text-primary);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #588043, var(--accent));
+  color: #fff;
+  font-weight: bold;
+  width: 0;
+  /* NOVO: Transição mais rápida e suave para a animação */
+  transition: width 1.5s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* Alinha o texto da porcentagem à direita */
+  padding-right: 10px;
+}
+
+/* Cards de Projeto */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid var(--accent-secondary);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.project-badge {
+  float: right;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Contato */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-secondary);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-secondary);
+}
+
+
+/* ==============================================
+   6. RODAPÉ E BOTÃO DE MÚSICA
+   ============================================== */
+
+/* CORREÇÃO: Rodapé também deve ter scroll-snap-align para funcionar corretamente */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+  border-top: 2px solid var(--accent);
+  background: var(--bg-dark);
+  font-weight: bold;
+}
+
+#musicControl {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent-secondary);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--text-primary);
+  width: 55px;
+  height: 55px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+#musicControl:hover {
+  transform: scale(1.1);
+}
+
+
+/* ==============================================
+   7. ANIMAÇÕES DE ENTRADA (Slide-In Lateral)
+   ============================================== */
+
+/* Estado Inicial: Escondido e movido para a esquerda */
+.animate-hidden {
+  opacity: 0;
+  /* MUDANÇA: Agora o movimento é horizontal (Slide-In) */
+  transform: translateX(-50px); 
+  /* Mantemos a transição, que agora se aplica ao X */
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+/* Estado Final: Visível */
+.animate-visible {
+  opacity: 1;
+  transform: translateX(0); /* Posição final */
+}
+
+/* por.css (Bloco de Responsividade - Sobrescrever o @media 720px) */
+
+@media (max-width: 720px) {
+    
+    /* NEUTRALIZAÇÃO CRÍTICA DE TELA */
+    body {
+        overflow-x: hidden !important; 
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .intro a{
+        font-size: 17px !important; 
+        padding: 5px 12px !important;
+        
+    }
+
+    /* CRÍTICO: Correção de largura e centralização do pergaminho */
+    .section-content {
+        width: 100% !important; 
+        max-width: 90% !important; 
+        padding: 20px 12px !important; 
+        margin: 0 auto !important; 
+    }
+    
+    /* CRÍTICO: Força todas as GRIDS para coluna única (empilhamento) */
+    .home-grid, .cards, .contact-grid, .stats-grid {
+        grid-template-columns: 1fr !important; 
+        display: grid !important;
+        gap: 20px;
+    }
+
+    /* --- LÓGICA DO MENU --- */
+    .nav-toggle {
+        display: block !important; /* Mostra o botão */
+        order: 3;
+    }
+    
+    /* CRÍTICO: Esconde os links de desktop/inline */
+    nav#mainNav ul {
+        display: none !important; 
+    }
+    
+    /* Estilo e posicionamento do Menu Slide-Out */
+    nav#mainNav {
+        position: fixed;
+        top: 60px; /* Altura do header fixo */
+        right: 0; 
+        width: 250px; 
+        height: calc(100% - 60px); 
+        transform: translateX(100%); /* Escondido */
+        z-index: 90; 
+        background: var(--section-bg); /* Estilo RPG */
+        border-left: 3px double var(--accent-secondary);
+        box-shadow: -8px 0 15px rgba(0, 0, 0, 0.4);
+        padding-top: 20px;
+        display: block !important; 
+    }
+    
+    /* Exibe e formata os links em coluna */
+    nav#mainNav ul {
+        display: flex !important; 
+        flex-direction: column;
+        padding: 0 15px;
+    }
+    nav#mainNav ul li {
+        border-bottom: 1px dashed var(--muted);
+        padding: 10px 0;
+    }
+}
